@@ -7,7 +7,7 @@ import react from "@astrojs/react";
 // https://astro.build/config
 export default defineConfig({
   site: "https://ethical-aditya.github.io",
-  base: "/aditya-sirohi",
+  base: "/ethical-aditya.github.io",
   integrations: [tailwind(), react()],
   vite: {
     resolve: {
