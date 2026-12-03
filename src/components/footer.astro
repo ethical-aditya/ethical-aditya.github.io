@@ -1,15 +1,8 @@
 ---
 import LikeButton from "../React/LikeButton.tsx";
 
-interface TechItem {
-  desc: string;
-  icon: string;
-  alt: string;
-  name: string;
-}
-
 const currentYear = new Date().getFullYear();
-const techStack: TechItem[] = [];
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <footer class="w-full py-12 border-t border-[#ffffff10]">
@@ -38,7 +31,6 @@ const techStack: TechItem[] = [];
               <a
                 href={link.href}
                 target="_blank"
-                rel="noopener noreferrer"
                 class="flex flex-col items-center group"
                 aria-label={link.label}
               >
@@ -55,7 +47,9 @@ const techStack: TechItem[] = [];
       <div class="flex flex-col items-center space-y-6">
         <div class="grid grid-cols-1 gap-3 w-full max-w-xs py-6">
           {
-            techStack.map((tech) => (
+            [
+              
+            ].map((tech) => (
               <div class="flex items-center justify-center lg:justify-normal space-x-3">
                 <span class="text-[var(--white-icon)] text-sm">
                   {tech.desc}
@@ -92,7 +86,7 @@ const techStack: TechItem[] = [];
       <p class="text-center text-sm text-[var(--white-icon)] space-y-2">
         <!-- If you are using this template, by MIT License you can't remove the copyright notice -->
         <span class="block sm:inline"
-          >Copyright © {currentYear} Aditya Sirohi. All rights reserved by <a target="_blank" rel="noopener noreferrer" class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out" href="https://github.com/ethical-aditya">Aditya Sirohi</a> <br /></span
+          >Copyright © {currentYear} Aditya Sirohi. All rights reserved by <a target="_blank" class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out" href="https://github.com/ethical-aditya" target="_blank">Aditya Sirohi</a> <br> </span
         >
       </p>
     </div>
