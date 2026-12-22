@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { doc, onSnapshot, updateDoc, increment } from "firebase/firestore";
+import { doc, onSnapshot, setDoc, increment } from "firebase/firestore";
 import { db } from "../firebase";
 
 const LikeButton = () => {
@@ -17,18 +17,19 @@ const LikeButton = () => {
       setIsLiked(storedIsLiked === "true");
     }
 
-    // Listen for realtime updates from Firestore
     const likeDocRef = doc(db, "likes", "counter");
-    const unsubscribe = onSnapshot(likeDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        const currentLikes = docSnap.data().likes;
-        // Only update if the server value is different (prevents overwrite during optimistic update)
-        setLikes((prev) => {
-          const newLikes = Math.max(0, currentLikes);
-          return newLikes;
-        });
+    const unsubscribe = onSnapshot(
+      likeDocRef,
+      (docSnap) => {
+        if (docSnap.exists()) {
+          const currentLikes = docSnap.data().likes ?? 0;
+          setLikes(Math.max(0, currentLikes));
+        }
+      },
+      (error) => {
+        console.error("Firestore listener error:", error);
       }
-    });
+    );
 
     return () => unsubscribe();
   }, []);
@@ -36,25 +37,24 @@ const LikeButton = () => {
   const handleLike = async () => {
     if (isProcessing || isLiked) return;
 
-    // Optimistic Update
     const previousLikes = likes;
     setLikes((prev) => prev + 1);
     setIsLiked(true);
     setIsAnimating(true);
     localStorage.setItem("websiteIsLiked", "true");
 
-    // Reset animation after it finishes
     setTimeout(() => setIsAnimating(false), 600);
 
     try {
       setIsProcessing(true);
       const likeDocRef = doc(db, "likes", "counter");
-      await updateDoc(likeDocRef, {
-        likes: increment(1),
-      });
+      await setDoc(
+        likeDocRef,
+        { likes: increment(1) },
+        { merge: true }
+      );
     } catch (error) {
       console.error("Error updating likes:", error);
-      // Rollback on error
       setLikes(previousLikes);
       setIsLiked(false);
       localStorage.removeItem("websiteIsLiked");
@@ -77,7 +77,7 @@ const LikeButton = () => {
         className={`
           group relative w-40 h-10 flex items-center justify-center p-3
           rounded-full transition-all duration-300 ease-in-out transform border-2 ${borderColorClass}
-          ${!isLiked ? "hover:scale-105 hover:border-[var(--white)]" : "cursor-default"}
+          ${!isLiked ? "cursor-pointer hover:scale-105 hover:border-[var(--white)]" : "cursor-default"}
           ${isAnimating ? "animate-heart-pulse" : ""}
         `}
       >
