@@ -4,12 +4,12 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyAjFvfzHofRJfmqkdFxMrAj0AZUdiEiE0s",
+  authDomain: "portfolio-c853a.firebaseapp.com",
+  projectId: "portfolio-c853a",
+  storageBucket: "portfolio-c853a.firebasestorage.app",
+  messagingSenderId: "81029508420",
+  appId: "1:810295084200:web:85b24218719400b5c4ae9d",
 };
 
 // Prevent duplicate Firebase initialization
