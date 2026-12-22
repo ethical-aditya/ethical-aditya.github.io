@@ -1,7 +1,5 @@
-
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { initializeApp } from "firebase/app";
+import { initializeFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAjFvfzHofRJfmqkdFxMrAj0AZUdiEiE0s",
@@ -11,6 +9,12 @@ const firebaseConfig = {
   messagingSenderId: "810295084200",
   appId: "1:810295084200:web:85b24218719400b5c4ae9d",
 };
+
+const app = initializeApp(firebaseConfig);
+export const db = initializeFirestore(app, {
+  experimentalForceLongPolling: true,
+  useFetchStreams: false,
+});
 
 
 // Prevent duplicate Firebase initialization
